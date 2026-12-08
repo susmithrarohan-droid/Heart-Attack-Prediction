@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heart Attack Prediction</title>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css', v='4') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}"
+                 alt="Heart Attack Prediction Logo"
+                 class="brand-logo">
+            <span>Heart Attack Prediction</span>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-logo-wrap">
+            <img src="{{ url_for('static', filename='logo.png') }}"
+                 alt="Heart Attack Prediction Logo"
+                 class="hero-logo">
+        </div>
+
+        <h1>Heart Attack Prediction</h1>
+
+        <p>
+            Enter patient details below to check heart attack possibility across five machine learning models.
+        </p>
+    </section>
+
+    <section class="form-container">
+
+        <div class="section-heading section-heading-row">
+            <p>Fill in the clinical fields below or load a sample profile to test.</p>
+
+            <div class="preset-actions">
+                <button type="button" id="presetLowRisk" class="preset-btn preset-low">
+                    Load Low-Risk Sample
+                </button>
+                <button type="button" id="presetHighRisk" class="preset-btn preset-high">
+                    Load High-Risk Sample
+                </button>
+            </div>
+        </div>
+
+        <form id="predictionForm">
+
+            <div class="form-section-box">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="Age">Age <span class="unit-hint">(years)</span></label>
+                        <input type="number" id="Age" placeholder="e.g. 45"
+                               min="1" max="120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Gender">Gender</label>
+                        <select id="Gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="0">Female</option>
+                            <option value="1">Male</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Diabetes">Diabetes</label>
+                        <select id="Diabetes" required>
+                            <option value="">Select</option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Smoking">Smoking</label>
+                        <select id="Smoking" required>
+                            <option value="">Select</option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Alcohol_Consumption">
+                            Alcohol Consumption
+                        </label>
+                        <select id="Alcohol_Consumption" required>
+                            <option value="">Select</option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Physical_Activity">
+                            Physical Activity
+                        </label>
+                        <select id="Physical_Activity" required>
+                            <option value="">Select</option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Cholesterol_Level">
+                            Cholesterol Level <span class="unit-hint">(mg/dL)</span>
+                        </label>
+                        <input type="number" id="Cholesterol_Level"
+                               placeholder="e.g. 220" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="LDL_Level">
+                            LDL Level <span class="unit-hint">(mg/dL)</span>
+                        </label>
+                        <input type="number" id="LDL_Level"
+                               placeholder="e.g. 130" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="HDL_Level">
+                            HDL Level <span class="unit-hint">(mg/dL)</span>
+                        </label>
+                        <input type="number" id="HDL_Level"
+                               placeholder="e.g. 45" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Diastolic_BP">
+                            Diastolic Blood Pressure <span class="unit-hint">(mmHg)</span>
+                        </label>
+                        <input type="number" id="Diastolic_BP"
+                               placeholder="e.g. 85" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Family_History">Family History</label>
+                        <select id="Family_History" required>
+                            <option value="">Select</option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Heart_Attack_History">
+                            Previous Heart Attack History
+                        </label>
+                        <select id="Heart_Attack_History" required>
+                            <option value="">Select</option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="reset" class="reset-btn">
+                    Clear Form
+                </button>
+
+                <button type="submit" id="predictBtn"
+                        class="predict-btn">
+                    Predict
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <section id="resultSection" class="results-section" hidden>
+        <div id="resultMessage"></div>
+    </section>
+
+    <section class="disclaimer">
+        <strong>Disclaimer:</strong>
+        This project is for educational purposes only.
+        Its machine learning predictions are not medical diagnoses
+        and should not be used to make healthcare decisions.
+    </section>
+
+</main>
+
+<footer class="footer">
+    Heart Attack Prediction
+</footer>
+
+<script src="{{ url_for('static', filename='script.js', v='4') }}"></script>
+
+</body>
+</html>

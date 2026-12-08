@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-logo-wrap">
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             alt="Heart Attack Prediction Logo"
+             class="hero-logo">
+    </div>
+
+    <h1>Heart Attack Prediction</h1>
+
+    <p>
+        Login with your username and password to fill the patient details form.
+    </p>
+</section>
+
+<section class="form-container login-card">
+    <div class="auth-tabs">
+        <a href="{{ url_for('user_login') }}" class="auth-tab active">Login</a>
+        <a href="{{ url_for('user_register') }}" class="auth-tab">Create Account</a>
+    </div>
+
+    <div class="section-heading">
+        <h2>User Login</h2>
+        <p>Enter your username and password to continue.</p>
+    </div>
+
+    {% if success_message %}
+    <div class="alert-box alert-success">
+        {{ success_message }}
+    </div>
+    {% endif %}
+
+    {% if info_message %}
+    <div class="alert-box alert-success">
+        {{ info_message }}
+    </div>
+    {% endif %}
+
+    {% if error_message %}
+    <div class="alert-box alert-error">
+        {{ error_message }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('user_login') }}" autocomplete="off">
+        <div class="form-section-box">
+            <div class="login-fields">
+                <div class="form-group">
+                    <label for="user_login_username">Username</label>
+                    <input type="text" id="user_login_username" name="username"
+                           placeholder="Enter your username"
+                           autocomplete="off"
+                           value="{{ prefill_username or '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user_login_password">Password</label>
+                    <input type="password" id="user_login_password" name="password"
+                           placeholder="Enter your password"
+                           autocomplete="new-password" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="predict-btn login-submit-btn">
+                Login
+            </button>
+        </div>
+    </form>
+
+    <p class="auth-switch-note">
+        New user?
+        <a href="{{ url_for('user_register') }}" class="inline-link">Create Username &amp; Password</a>
+    </p>
+</section>
+{% endblock %}

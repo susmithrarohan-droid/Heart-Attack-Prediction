@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-logo-wrap">
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             alt="Heart Attack Prediction Logo"
+             class="hero-logo">
+    </div>
+
+    <h1>Heart Attack Prediction</h1>
+
+    <p>
+        Your personal prediction history for <strong>{{ current_user }}</strong>.
+    </p>
+</section>
+
+<section class="summary-kpis" style="margin-bottom: 24px;">
+    <div class="kpi-chip">
+        <span>Your Total Checks</span>
+        <strong>{{ stats.total }}</strong>
+    </div>
+    <div class="kpi-chip kpi-high">
+        <span>Heart Attack Possibility</span>
+        <strong>{{ stats.high_risk }}</strong>
+    </div>
+    <div class="kpi-chip kpi-low">
+        <span>No Heart Attack Possibility</span>
+        <strong>{{ stats.low_risk }}</strong>
+    </div>
+</section>
+
+<section class="page-card">
+    <div class="section-heading section-heading-row">
+        <div>
+            <h2>Previous Patient Data &amp; Predictions</h2>
+            <p>Only your own saved submissions are visible here.</p>
+        </div>
+
+        <div class="preset-actions">
+            <a href="{{ url_for('predict_form') }}" class="btn-primary small-btn">New Prediction</a>
+            {% if user_predictions %}
+            <form method="POST" action="{{ url_for('clear_user_history') }}">
+                <button type="submit" class="reset-btn small-btn">Clear My History</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if user_predictions %}
+    <div class="table-scroll">
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Date &amp; Time</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Cholesterol</th>
+                    <th>Diastolic BP</th>
+                    <th>Votes (Risk / Safe)</th>
+                    <th>Result</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in user_predictions %}
+                <tr>
+                    <td>{{ item.timestamp }}</td>
+                    <td>{{ item.age }}</td>
+                    <td>{{ item.gender }}</td>
+                    <td>{{ item.cholesterol }}</td>
+                    <td>{{ item.diastolic_bp }}</td>
+                    <td>{{ item.positive_votes }} / {{ item.negative_votes }}</td>
+                    <td>
+                        {% if item.consensus == 'Heart Attack Possibility' %}
+                        <span class="prediction-badge badge-high-risk">{{ item.consensus }}</span>
+                        {% else %}
+                        <span class="prediction-badge badge-low-risk">{{ item.consensus }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <details class="details-toggle">
+                            <summary>View Details</summary>
+                            <div class="details-box">
+                                {% if item.inputs %}
+                                <div class="details-section">
+                                    <strong>Patient Inputs</strong>
+                                    <div class="details-grid">
+                                        {% for key, val in item.inputs.items() %}
+                                        <div class="detail-item">
+                                            <span>{{ key.replace('_', ' ') }}:</span>
+                                            <strong>{{ val }}</strong>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if item.model_results %}
+                                <div class="details-section">
+                                    <strong>Model Predictions</strong>
+                                    <div class="details-grid">
+                                        {% for m_name, m_pred in item.model_results.items() %}
+                                        <div class="detail-item">
+                                            <span>{{ m_name }}:</span>
+                                            <strong>{{ m_pred }}</strong>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">You have not submitted any predictions yet. Click "New Prediction" to run your first check.</p>
+    {% endif %}
+</section>
+{% endblock %}

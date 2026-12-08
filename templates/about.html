@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-logo-wrap">
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             alt="Heart Attack Prediction Logo"
+             class="hero-logo">
+    </div>
+
+    <h1>Heart Attack Prediction</h1>
+
+    <p>
+        A simple guide to how this website works and how the five models check heart attack risk.
+    </p>
+</section>
+
+<section class="page-card">
+    <h2>About the Project</h2>
+    <p>
+        This website helps estimate whether a person may have a risk of heart attack.
+        You simply enter key health indicators — such as age, lifestyle habits, blood pressure, and cholesterol —
+        and five predictive models evaluate your details together to give a clear answer:
+        <strong>No Heart Attack Possibility</strong> or <strong>Heart Attack Possibility</strong>.
+    </p>
+</section>
+
+<section class="page-card">
+    <h2>Five Classification Models Used</h2>
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>Decision Tree</h3>
+            <p>Follows simple step-by-step health questions, like a flowchart, to reach an answer.</p>
+        </div>
+        <div class="info-card">
+            <h3>Support Vector Machine (SVM)</h3>
+            <p>Draws a clear line between low-risk and high-risk health patterns to decide the result.</p>
+        </div>
+        <div class="info-card">
+            <h3>Logistic Regression</h3>
+            <p>Weighs each health detail and calculates a simple percentage chance of risk.</p>
+        </div>
+        <div class="info-card">
+            <h3>K-Nearest Neighbors (KNN)</h3>
+            <p>Compares your health numbers with similar past patient records to make a prediction.</p>
+        </div>
+        <div class="info-card">
+            <h3>Random Forest</h3>
+            <p>Uses a group of many decision trees voting together to give a steady, balanced answer.</p>
+        </div>
+    </div>
+</section>
+
+<section class="page-card">
+    <h2>Health Details Checked</h2>
+    <ul class="feature-list">
+        <li>Age &amp; Gender</li>
+        <li>Diabetes &amp; Family History</li>
+        <li>Previous Heart Attack History</li>
+        <li>Smoking, Alcohol &amp; Physical Activity</li>
+        <li>Cholesterol, LDL, HDL &amp; Diastolic Blood Pressure</li>
+    </ul>
+    <div class="hero-actions" style="margin-top: 22px; justify-content: flex-start;">
+        <a href="{{ url_for('predict_form') }}" class="btn-primary">
+            Go to Fill Form
+        </a>
+    </div>
+</section>
+{% endblock %}

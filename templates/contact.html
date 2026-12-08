@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-logo-wrap">
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             alt="Heart Attack Prediction Logo"
+             class="hero-logo">
+    </div>
+
+    <h1>Heart Attack Prediction</h1>
+
+    <p>
+        Have questions or need support? Reach out directly using the contact details below.
+    </p>
+</section>
+
+<section class="page-card contact-showcase">
+    <div class="section-heading">
+        <h2>Contact Information</h2>
+        <p>Direct support for project inquiries, model feedback, and assistance.</p>
+    </div>
+
+    <div class="contact-pro-grid">
+        <div class="contact-pro-card">
+            <div class="contact-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="3"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+            </div>
+            <span class="contact-card-eyebrow">EMAIL SUPPORT</span>
+            <h3>Email Address</h3>
+            <p class="contact-pro-value">
+                <a href="mailto:susmithrarohan@gmail.com" class="inline-link">
+                    susmithrarohan@gmail.com
+                </a>
+            </p>
+            <p class="contact-pro-desc">Send questions, feedback, or project inquiries anytime.</p>
+            <a href="mailto:susmithrarohan@gmail.com" class="btn-primary small-btn contact-action-btn">
+                Send Email
+            </a>
+        </div>
+
+        <div class="contact-pro-card">
+            <div class="contact-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+            </div>
+            <span class="contact-card-eyebrow">DIRECT CONTACT</span>
+            <h3>Phone Number</h3>
+            <p class="contact-pro-value">
+                <a href="tel:9788721603" class="inline-link">
+                    9788721603
+                </a>
+            </p>
+            <p class="contact-pro-desc">Available for direct calls and quick support.</p>
+            <a href="tel:9788721603" class="btn-secondary small-btn contact-action-btn">
+                Call Now
+            </a>
+        </div>
+    </div>
+
+    <div class="contact-footer-bar">
+        <span>Looking to run a heart attack risk check?</span>
+        <a href="{{ url_for('predict_form') }}" class="inline-link">Go to Fill Form &rarr;</a>
+    </div>
+</section>
+{% endblock %}

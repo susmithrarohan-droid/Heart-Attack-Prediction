@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: heart-attack-prediction
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.11
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: ROHAN
+      - key: ADMIN_PASSWORD
+        sync: false

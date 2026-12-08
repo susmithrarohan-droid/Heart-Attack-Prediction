@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-logo-wrap">
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             alt="Heart Attack Prediction Logo"
+             class="hero-logo">
+    </div>
+
+    <h1>Heart Attack Prediction</h1>
+
+    <p>
+        Check cardiovascular risk quickly using five trained machine learning models.
+        Please fill in the patient health details to get your prediction result.
+    </p>
+
+    <div class="hero-actions">
+        <a href="{{ url_for('predict_form') }}" class="btn-primary">
+            Fill Patient Details Form
+        </a>
+        <a href="{{ url_for('about') }}" class="btn-secondary">
+            Learn More
+        </a>
+    </div>
+</section>
+
+<section class="info-grid">
+    <div class="info-card">
+        <h3>1. Fill Patient Details</h3>
+        <p>
+            Enter key health, lifestyle, and lipid measurements on the prediction form page.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>2. Five ML Models</h3>
+        <p>
+            Your input is evaluated by Decision Tree, SVM, Logistic Regression, KNN, and Random Forest.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>3. Clear Risk Result</h3>
+        <p>
+            View an easy-to-read verdict showing Heart Attack Possibility or No Heart Attack Possibility.
+        </p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-logo-wrap">
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             alt="Heart Attack Prediction Logo"
+             class="hero-logo">
+    </div>
+
+    <h1>Heart Attack Prediction</h1>
+
+    <p>
+        Private Admin Access — Please enter the administrator username and password.
+    </p>
+</section>
+
+<section class="form-container login-card">
+    <div class="section-heading">
+        <h2>Admin Login</h2>
+        <p>Only authorized administrator credentials are accepted.</p>
+    </div>
+
+    {% if error_message %}
+    <div class="alert-box alert-error">
+        {{ error_message }}
+    </div>
+    {% endif %}
+
+    <form id="adminLoginForm" method="POST" action="{{ url_for('admin') }}" autocomplete="off" data-form-type="other">
+        <div class="form-section-box">
+            <div class="login-fields">
+                <div class="form-group">
+                    <label for="admin_username">Admin Username</label>
+                    <input type="text" id="admin_username" name="username"
+                           placeholder="Enter admin username"
+                           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                           data-lpignore="true" value="" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="admin_password">Admin Password</label>
+                    <input type="password" id="admin_password" name="password"
+                           placeholder="Enter admin password"
+                           autocomplete="new-password"
+                           data-lpignore="true" value="" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="predict-btn login-submit-btn">
+                Admin Login
+            </button>
+        </div>
+    </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+window.addEventListener("pageshow", function () {
+    const form = document.getElementById("adminLoginForm");
+    if (form) {
+        form.reset();
+    }
+    const userField = document.getElementById("admin_username");
+    const passField = document.getElementById("admin_password");
+    if (userField) userField.value = "";
+    if (passField) passField.value = "";
+});
+</script>
+{% endblock %}

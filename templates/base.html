@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heart Attack Prediction</title>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css', v='10') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <a href="{{ url_for('home') }}" class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}"
+                 alt="Heart Attack Prediction Logo"
+                 class="brand-logo">
+            <span>Heart Attack Prediction</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="{{ url_for('home') }}"
+               class="nav-link {% if active_page == 'home' %}active{% endif %}">
+                Home
+            </a>
+            <a href="{{ url_for('predict_form') }}"
+               class="nav-link {% if active_page == 'predict' %}active{% endif %}">
+                Fill Form
+            </a>
+            <a href="{{ url_for('about') }}"
+               class="nav-link {% if active_page == 'about' %}active{% endif %}">
+                About
+            </a>
+            <a href="{{ url_for('contact') }}"
+               class="nav-link {% if active_page == 'contact' %}active{% endif %}">
+                Contact
+            </a>
+
+            {% if session.get('admin_logged_in') %}
+            <a href="{{ url_for('admin') }}"
+               class="nav-link nav-admin {% if active_page == 'admin' %}active{% endif %}">
+                Admin
+            </a>
+            {% endif %}
+
+            {% if session.get('user_logged_in') %}
+            <a href="{{ url_for('user_history') }}"
+               class="nav-link {% if active_page == 'history' %}active{% endif %}">
+                My History
+            </a>
+            <span class="nav-user-pill">{{ session.get('username') }}</span>
+            <form method="POST" action="{{ url_for('user_logout') }}" class="nav-logout-form">
+                <button type="submit" class="nav-link nav-logout-btn">Logout</button>
+            </form>
+            {% else %}
+            <a href="{{ url_for('user_login') }}"
+               class="nav-link {% if active_page == 'login' %}active{% endif %}">
+                Login
+            </a>
+            <a href="{{ url_for('user_register') }}"
+               class="nav-link {% if active_page == 'register' %}active{% endif %}">
+                Create Account
+            </a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+
+    <section class="disclaimer">
+        <strong>Disclaimer:</strong>
+        This project is for educational purposes only.
+        Its machine learning predictions are not medical diagnoses
+        and should not be used to make healthcare decisions.
+    </section>
+</main>
+
+<footer class="footer">
+    Heart Attack Prediction
+</footer>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>
