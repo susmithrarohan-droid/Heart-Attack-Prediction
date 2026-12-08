@@ -12,12 +12,12 @@ import pandas as pd
 import traceback
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "heart-attack-prediction-user-secret")
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "ROHAN")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "1460")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
 # All five model files are in the same folder as app.py
 BASE_DIR = Path(__file__).resolve().parent
@@ -317,7 +317,7 @@ def user_login():
         username = (request.form.get("username") or "").strip()
         password = request.form.get("password") or ""
 
-        if hmac.compare_digest(username, ADMIN_USERNAME) and hmac.compare_digest(password, ADMIN_PASSWORD):
+        if ADMIN_PASSWORD and hmac.compare_digest(username, ADMIN_USERNAME) and hmac.compare_digest(password, ADMIN_PASSWORD):
             session.permanent = False
             session["admin_logged_in"] = True
             session["admin_username"] = ADMIN_USERNAME
@@ -380,7 +380,7 @@ def admin():
         username = (request.form.get("username") or "").strip()
         password = request.form.get("password") or ""
 
-        if hmac.compare_digest(username, ADMIN_USERNAME) and hmac.compare_digest(password, ADMIN_PASSWORD):
+        if ADMIN_PASSWORD and hmac.compare_digest(username, ADMIN_USERNAME) and hmac.compare_digest(password, ADMIN_PASSWORD):
             session.permanent = False
             session["admin_logged_in"] = True
             session["admin_username"] = ADMIN_USERNAME
