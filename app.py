@@ -318,6 +318,7 @@ def user_login():
         password = request.form.get("password") or ""
 
         if ADMIN_PASSWORD and hmac.compare_digest(username, ADMIN_USERNAME) and hmac.compare_digest(password, ADMIN_PASSWORD):
+            session.clear()
             session.permanent = False
             session["admin_logged_in"] = True
             session["admin_username"] = ADMIN_USERNAME
@@ -374,13 +375,14 @@ def user_logout():
 # PRIVATE ADMIN PAGE (NOT SHOWN IN PUBLIC NAVBAR; ASKS ADMIN CREDENTIALS WHEN VISITED DIRECTLY)
 @app.route("/admin", methods=["GET", "POST"])
 def admin():
-    error_message = None
+    error_message = "Unauthorized access. Please sign in with administrator credentials."
 
     if request.method == "POST":
         username = (request.form.get("username") or "").strip()
         password = request.form.get("password") or ""
 
         if ADMIN_PASSWORD and hmac.compare_digest(username, ADMIN_USERNAME) and hmac.compare_digest(password, ADMIN_PASSWORD):
+            session.clear()
             session.permanent = False
             session["admin_logged_in"] = True
             session["admin_username"] = ADMIN_USERNAME
@@ -388,14 +390,14 @@ def admin():
             session["username"] = ADMIN_USERNAME
             return redirect(url_for("admin"))
 
-        error_message = "Invalid admin username or password. Access denied."
+        error_message = "Unauthorized access. Invalid administrator username or password."
 
     if not session.get("admin_logged_in"):
         resp = make_response(render_template(
             "admin_login.html",
             active_page="admin",
             error_message=error_message,
-        ))
+        ), 401)
         resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         resp.headers["Pragma"] = "no-cache"
         return resp
