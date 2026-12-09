@@ -9,7 +9,7 @@ Machine learning web application built with Flask and five trained scikit-learn 
    - **Runtime**: `Python 3`
    - **Build Command**: `pip install -r requirements.txt`
    - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT`
-3. In the service's **Environment** settings, set `ADMIN_PASSWORD` to a strong, unique password. `ADMIN_USERNAME` defaults to `ROHAN` and can also be overridden.
+3. In the service's **Environment** settings, set `ADMIN_PASSWORD` to a strong, unique password. `ADMIN_USERNAME` defaults to `Rohan` and can also be overridden.
 4. Deploy the service. Render will provide a public `https://*.onrender.com` URL.
 
 Open `/admin` on the deployed site to reach the private admin login. Unauthorized visitors see only the login form; the admin link and dashboard are not exposed on the public login page. Admin login is disabled until `ADMIN_PASSWORD` is configured in Render. Do not put the password in Git or `render.yaml`; `1460` is too weak for a public service, so choose a unique, stronger secret.

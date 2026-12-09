@@ -72,7 +72,7 @@ class AdminAccessTests(unittest.TestCase):
 
         login_response = self.client.post(
             "/admin",
-            data={"username": "ROHAN", "password": "test-secret"},
+            data={"username": "Rohan", "password": "test-secret"},
         )
         self.assertEqual(login_response.status_code, 302)
 

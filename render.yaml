@@ -10,6 +10,6 @@ services:
       - key: FLASK_SECRET_KEY
         generateValue: true
       - key: ADMIN_USERNAME
-        value: ROHAN
+        value: Rohan
       - key: ADMIN_PASSWORD
         sync: false

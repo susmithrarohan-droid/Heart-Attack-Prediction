@@ -16,7 +16,7 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
-ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "ROHAN")
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "Rohan")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
 # All five model files are in the same folder as app.py
@@ -317,7 +317,7 @@ def user_login():
         username = (request.form.get("username") or "").strip()
         password = request.form.get("password") or ""
 
-        if ADMIN_PASSWORD and hmac.compare_digest(username, ADMIN_USERNAME) and hmac.compare_digest(password, ADMIN_PASSWORD):
+        if ADMIN_PASSWORD and hmac.compare_digest(username.casefold(), ADMIN_USERNAME.casefold()) and hmac.compare_digest(password, ADMIN_PASSWORD):
             session.clear()
             session.permanent = False
             session["admin_logged_in"] = True
@@ -381,7 +381,7 @@ def admin():
         username = (request.form.get("username") or "").strip()
         password = request.form.get("password") or ""
 
-        if ADMIN_PASSWORD and hmac.compare_digest(username, ADMIN_USERNAME) and hmac.compare_digest(password, ADMIN_PASSWORD):
+        if ADMIN_PASSWORD and hmac.compare_digest(username.casefold(), ADMIN_USERNAME.casefold()) and hmac.compare_digest(password, ADMIN_PASSWORD):
             session.clear()
             session.permanent = False
             session["admin_logged_in"] = True
