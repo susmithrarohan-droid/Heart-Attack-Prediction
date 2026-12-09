@@ -57,7 +57,10 @@ class AdminAccessTests(unittest.TestCase):
                 "model_results": {},
                 "cleared_by_user": False,
             }],
-            "login_logs": [],
+            "login_logs": [{
+                "username": "alice",
+                "timestamp": "2026-01-02 11:00:00",
+            }],
         }), encoding="utf-8")
 
         with self.client.session_transaction() as user_session:
@@ -78,8 +81,17 @@ class AdminAccessTests(unittest.TestCase):
 
         admin_response = self.client.get("/admin")
         self.assertEqual(admin_response.status_code, 200)
+        for section in (
+            b"User Accounts",
+            b"Login Activity",
+            b"Predictions",
+            b"Machine Learning Models",
+        ):
+            self.assertIn(section, admin_response.data)
         self.assertIn(b"Cleared by User", admin_response.data)
         self.assertIn(b"2026-01-02 12:00:00", admin_response.data)
+        self.assertIn(b"Clear Login History", admin_response.data)
+        self.assertIn(b"Clear All Predictions", admin_response.data)
 
     def test_public_user_login_does_not_expose_admin_link(self):
         response = self.client.get("/login")

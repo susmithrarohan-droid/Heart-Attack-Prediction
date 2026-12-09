@@ -1,22 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="hero">
-    <div class="hero-logo-wrap">
-        <img src="{{ url_for('static', filename='logo.png') }}"
-             alt="Heart Attack Prediction Logo"
-             class="hero-logo">
-    </div>
-
-    <h1>Heart Attack Prediction</h1>
-
-    <p>
-        Admin Control Panel — Full access to all registered users, login history, predictions, and models.
-    </p>
+<section class="hero admin-hero">
+    <h1>Admin Dashboard</h1>
+    <p>Manage users, login activity, predictions, and models.</p>
 </section>
 
 <div class="admin-topbar">
-    <span class="admin-user-badge">Admin Signed In: <strong>{{ admin_username }}</strong></span>
+    <span class="admin-user-badge">Signed in as <strong>{{ admin_username }}</strong></span>
     <div class="preset-actions">
         <a href="{{ url_for('predict_form') }}" class="btn-secondary small-btn">Fill Form</a>
         <form method="POST" action="{{ url_for('user_logout') }}">
@@ -27,240 +18,244 @@
 
 <section class="admin-kpis">
     <div class="kpi-chip">
-        <span>Registered Users</span>
+        <span>Users</span>
         <strong>{{ stats.total_users }}</strong>
     </div>
     <div class="kpi-chip">
-        <span>Total Logins</span>
+        <span>Logins</span>
         <strong>{{ stats.total_logins }}</strong>
     </div>
     <div class="kpi-chip">
-        <span>Total Predictions</span>
+        <span>Predictions</span>
         <strong>{{ stats.total_predictions }}</strong>
     </div>
     <div class="kpi-chip kpi-high">
-        <span>Heart Attack Possibility</span>
+        <span>High-risk predictions</span>
         <strong>{{ stats.high_risk_count }}</strong>
     </div>
     <div class="kpi-chip kpi-low">
-        <span>Active ML Models</span>
+        <span>Models loaded</span>
         <strong>{{ stats.loaded_models }} / {{ stats.expected_models }}</strong>
     </div>
 </section>
 
-<section class="page-card">
-    <div class="section-heading">
-        <h2>All Login People Details</h2>
-        <p>Every registered user account, login count, last login time, and predictions submitted</p>
-    </div>
-
-    {% if users %}
-    <div class="table-scroll">
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Username</th>
-                    <th>Account Created</th>
-                    <th>Last Login</th>
-                    <th>Total Logins</th>
-                    <th>Predictions Run</th>
-                    <th>Cleared by User</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for u in users %}
-                <tr>
-                    <td class="table-model-name">{{ u.username }}</td>
-                    <td>{{ u.created_at }}</td>
-                    <td>{{ u.last_login or 'Never logged in' }}</td>
-                    <td>{{ u.login_count }}</td>
-                    <td>{{ u.prediction_count }}</td>
-                    <td>{{ u.cleared_count }}</td>
-                    <td>
-                        <form method="POST" action="{{ url_for('admin_delete_user', username=u.username) }}">
-                            <button type="submit" class="preset-btn preset-high small-btn">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    {% else %}
-    <p class="empty-state">No users have registered yet.</p>
-    {% endif %}
-</section>
-
-<section class="page-card">
-    <div class="section-heading section-heading-row">
-        <div>
-            <h2>Recent Login Activity</h2>
-            <p>Chronological record of all user logins</p>
+<details class="page-card admin-section" open>
+    <summary class="admin-section-summary">
+        <span>
+            <strong>User Accounts</strong>
+            <small>{{ users|length }} registered</small>
+        </span>
+    </summary>
+    <div class="admin-section-content">
+        {% if users %}
+        <div class="table-scroll">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Created</th>
+                        <th>Last Login</th>
+                        <th>Logins</th>
+                        <th>Predictions</th>
+                        <th>Cleared</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td class="table-model-name">{{ u.username }}</td>
+                        <td>{{ u.created_at }}</td>
+                        <td>{{ u.last_login or 'Never logged in' }}</td>
+                        <td>{{ u.login_count }}</td>
+                        <td>{{ u.prediction_count }}</td>
+                        <td>{{ u.cleared_count }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('admin_delete_user', username=u.username) }}">
+                                <button type="submit" class="preset-btn preset-high small-btn">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
+        {% else %}
+        <p class="empty-state">No users have registered yet.</p>
+        {% endif %}
+    </div>
+</details>
 
+<details class="page-card admin-section">
+    <summary class="admin-section-summary">
+        <span>
+            <strong>Login Activity</strong>
+            <small>{{ login_logs|length }} records</small>
+        </span>
+    </summary>
+    <div class="admin-section-content">
         {% if login_logs %}
-        <form method="POST" action="{{ url_for('admin_clear_logins') }}">
-            <button type="submit" class="reset-btn small-btn">Clear Login History</button>
-        </form>
-        {% endif %}
-    </div>
-
-    {% if login_logs %}
-    <div class="table-scroll">
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Login Time</th>
-                    <th>Username</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for log in login_logs %}
-                <tr>
-                    <td>{{ log.timestamp }}</td>
-                    <td class="table-model-name">{{ log.username }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    {% else %}
-    <p class="empty-state">No login activity recorded yet.</p>
-    {% endif %}
-</section>
-
-<section class="page-card">
-    <div class="section-heading section-heading-row">
-        <div>
-            <h2>All Patient Prediction Details</h2>
-            <p>Every prediction submitted across all users with full clinical inputs and model results</p>
+        <div class="admin-section-actions">
+            <form method="POST" action="{{ url_for('admin_clear_logins') }}">
+                <button type="submit" class="reset-btn small-btn">Clear Login History</button>
+            </form>
         </div>
-
-        {% if predictions %}
-        <form method="POST" action="{{ url_for('admin_clear_predictions') }}">
-            <button type="submit" class="reset-btn small-btn">Clear All Predictions</button>
-        </form>
+        <div class="table-scroll">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Login Time</th>
+                        <th>Username</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in login_logs %}
+                    <tr>
+                        <td>{{ log.timestamp }}</td>
+                        <td class="table-model-name">{{ log.username }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty-state">No login activity recorded yet.</p>
         {% endif %}
     </div>
+</details>
 
-    {% if predictions %}
-    <div class="table-scroll">
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Submitted By</th>
-                    <th>Time</th>
-                    <th>Age</th>
-                    <th>Gender</th>
-                    <th>Votes (Risk / Safe)</th>
-                    <th>Consensus</th>
-                    <th>User History Status</th>
-                    <th>Details</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for item in predictions %}
-                <tr>
-                    <td class="table-model-name">{{ item.username or 'Guest' }}</td>
-                    <td>{{ item.timestamp }}</td>
-                    <td>{{ item.age }}</td>
-                    <td>{{ item.gender }}</td>
-                    <td>{{ item.positive_votes }} / {{ item.negative_votes }}</td>
-                    <td>
-                        {% if item.consensus == 'Heart Attack Possibility' %}
-                        <span class="prediction-badge badge-high-risk">{{ item.consensus }}</span>
-                        {% else %}
-                        <span class="prediction-badge badge-low-risk">{{ item.consensus }}</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        {% if item.cleared_by_user %}
-                        <span class="prediction-badge badge-high-risk" title="Cleared at {{ item.cleared_at }}">
-                            Cleared by User
-                        </span>
-                        <span class="table-sub-time">{{ item.cleared_at }}</span>
-                        {% else %}
-                        <span class="prediction-badge badge-low-risk">Active</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        <details class="details-toggle">
-                            <summary>Check Details</summary>
-                            <div class="details-box">
-                                {% if item.inputs %}
-                                <div class="details-section">
-                                    <strong>Patient Inputs</strong>
-                                    <div class="details-grid">
-                                        {% for key, val in item.inputs.items() %}
-                                        <div class="detail-item">
-                                            <span>{{ key.replace('_', ' ') }}:</span>
-                                            <strong>{{ val }}</strong>
+<details class="page-card admin-section">
+    <summary class="admin-section-summary">
+        <span>
+            <strong>Predictions</strong>
+            <small>{{ predictions|length }} records, including user-cleared history</small>
+        </span>
+    </summary>
+    <div class="admin-section-content">
+        {% if predictions %}
+        <div class="admin-section-actions">
+            <form method="POST" action="{{ url_for('admin_clear_predictions') }}">
+                <button type="submit" class="reset-btn small-btn">Clear All Predictions</button>
+            </form>
+        </div>
+        <div class="table-scroll">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Submitted By</th>
+                        <th>Time</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Votes (Risk / Safe)</th>
+                        <th>Consensus</th>
+                        <th>History Status</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in predictions %}
+                    <tr>
+                        <td class="table-model-name">{{ item.username or 'Guest' }}</td>
+                        <td>{{ item.timestamp }}</td>
+                        <td>{{ item.age }}</td>
+                        <td>{{ item.gender }}</td>
+                        <td>{{ item.positive_votes }} / {{ item.negative_votes }}</td>
+                        <td>
+                            {% if item.consensus == 'Heart Attack Possibility' %}
+                            <span class="prediction-badge badge-high-risk">{{ item.consensus }}</span>
+                            {% else %}
+                            <span class="prediction-badge badge-low-risk">{{ item.consensus }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if item.cleared_by_user %}
+                            <span class="prediction-badge badge-high-risk" title="Cleared at {{ item.cleared_at }}">Cleared by User</span>
+                            <span class="table-sub-time">{{ item.cleared_at }}</span>
+                            {% else %}
+                            <span class="prediction-badge badge-low-risk">Active</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <details class="details-toggle">
+                                <summary>Details</summary>
+                                <div class="details-box">
+                                    {% if item.inputs %}
+                                    <div class="details-section">
+                                        <strong>Patient Inputs</strong>
+                                        <div class="details-grid">
+                                            {% for key, val in item.inputs.items() %}
+                                            <div class="detail-item">
+                                                <span>{{ key.replace('_', ' ') }}:</span>
+                                                <strong>{{ val }}</strong>
+                                            </div>
+                                            {% endfor %}
                                         </div>
-                                        {% endfor %}
                                     </div>
-                                </div>
-                                {% endif %}
+                                    {% endif %}
 
-                                {% if item.model_results %}
-                                <div class="details-section">
-                                    <strong>Model Predictions</strong>
-                                    <div class="details-grid">
-                                        {% for m_name, m_pred in item.model_results.items() %}
-                                        <div class="detail-item">
-                                            <span>{{ m_name }}:</span>
-                                            <strong>{{ m_pred }}</strong>
+                                    {% if item.model_results %}
+                                    <div class="details-section">
+                                        <strong>Model Predictions</strong>
+                                        <div class="details-grid">
+                                            {% for m_name, m_pred in item.model_results.items() %}
+                                            <div class="detail-item">
+                                                <span>{{ m_name }}:</span>
+                                                <strong>{{ m_pred }}</strong>
+                                            </div>
+                                            {% endfor %}
                                         </div>
-                                        {% endfor %}
                                     </div>
+                                    {% endif %}
                                 </div>
-                                {% endif %}
-                            </div>
-                        </details>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                            </details>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty-state">No predictions recorded yet.</p>
+        {% endif %}
     </div>
-    {% else %}
-    <p class="empty-state">No predictions recorded yet.</p>
-    {% endif %}
-</section>
+</details>
 
-<section class="page-card">
-    <div class="section-heading">
-        <h2>Loaded Machine Learning Models</h2>
-        <p>Status of the five trained classifiers in the workspace</p>
+<details class="page-card admin-section">
+    <summary class="admin-section-summary">
+        <span>
+            <strong>Machine Learning Models</strong>
+            <small>{{ stats.loaded_models }} of {{ stats.expected_models }} loaded</small>
+        </span>
+    </summary>
+    <div class="admin-section-content">
+        <div class="table-scroll">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>File</th>
+                        <th>Status</th>
+                        <th>Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for model_info in model_status_list %}
+                    <tr>
+                        <td class="table-model-name">{{ model_info.name }}</td>
+                        <td><code>{{ model_info.filename }}</code></td>
+                        <td>
+                            {% if model_info.loaded %}
+                            <span class="prediction-badge badge-low-risk">Loaded</span>
+                            {% else %}
+                            <span class="prediction-badge badge-high-risk">Error</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ model_info.features }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
-
-    <div class="table-scroll">
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Model Name</th>
-                    <th>Filename</th>
-                    <th>Status</th>
-                    <th>Features</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for model_info in model_status_list %}
-                <tr>
-                    <td class="table-model-name">{{ model_info.name }}</td>
-                    <td><code>{{ model_info.filename }}</code></td>
-                    <td>
-                        {% if model_info.loaded %}
-                        <span class="prediction-badge badge-low-risk">Loaded</span>
-                        {% else %}
-                        <span class="prediction-badge badge-high-risk">Error</span>
-                        {% endif %}
-                    </td>
-                    <td>{{ model_info.features }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</section>
+</details>
 {% endblock %}
